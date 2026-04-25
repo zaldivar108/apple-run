@@ -1,0 +1,104 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  background: #F3F4F6;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+/* Safe-area padding for notched phones */
+.game-shell {
+  padding-top: max(8px, env(safe-area-inset-top));
+  padding-bottom: max(8px, env(safe-area-inset-bottom));
+  padding-left: max(12px, env(safe-area-inset-left));
+  padding-right: max(12px, env(safe-area-inset-right));
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Leg animations ── */
+@keyframes legSwing {
+  0%, 100% { transform: rotate(-15deg); }
+  50%       { transform: rotate(15deg); }
+}
+
+.leg-left {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: legSwing 0.35s ease-in-out infinite;
+}
+
+.leg-right {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: legSwing 0.35s ease-in-out infinite reverse;
+}
+
+/* ── Googly eye pupil animations ── */
+@keyframes pupilRun {
+  0%   { transform: translate(0px,    0px); }
+  20%  { transform: translate(1.8px,  2.5px); }
+  40%  { transform: translate(0px,    3.2px); }
+  60%  { transform: translate(-1.8px, 2.5px); }
+  80%  { transform: translate(0px,    1px); }
+  100% { transform: translate(0px,    0px); }
+}
+
+@keyframes pupilJump {
+  0%, 100% { transform: translateY(-2.8px); }
+  50%       { transform: translateY(0.5px);  }
+}
+
+.pupil-run {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pupilRun 0.42s ease-in-out infinite;
+}
+
+.pupil-jump {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pupilJump 0.45s ease-in-out infinite;
+}
+
+/* ── Butterfly animations ── */
+@keyframes bfDrift {
+  from { transform: translateX(760px); }
+  to   { transform: translateX(-80px); }
+}
+
+@keyframes bfFloat {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-14px); }
+}
+
+@keyframes bfWing {
+  0%, 100% { transform: scaleX(1); }
+  50%       { transform: scaleX(0.12); }
+}
+
+/* ── Options scrollbar styling ── */
+.options-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.options-scroll::-webkit-scrollbar-track {
+  background: #F5F5F5;
+  border-radius: 3px;
+}
+.options-scroll::-webkit-scrollbar-thumb {
+  background: #E53935;
+  border-radius: 3px;
+}
